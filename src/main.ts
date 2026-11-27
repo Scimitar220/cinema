@@ -1,12 +1,17 @@
 import 'dotenv/config';
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import { NestFactory, Reflector } from '@nestjs/core';
+import { join } from 'path';
+import { json, urlencoded } from 'express';
 import { AppModule } from './app.module';
 import { ensureDatabase } from './database/ensure-database';
 
 async function bootstrap() {
   await ensureDatabase();
   const app = await NestFactory.create(AppModule);
+  app.use(json());
+  app.use(urlencoded({ extended: true }));
+  app.use(require('express').static(join(process.cwd(), 'public')));
   app.setGlobalPrefix('api/v1');
   app.enableCors();
   app.useGlobalPipes(
