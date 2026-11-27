@@ -105,7 +105,7 @@ Authorization: Bearer <accessToken from /auth/login>
 
 ---
 
-## API Endpoints (35 total)
+## API Endpoints (36 total)
 
 Base URL: `http://localhost:3000/api/v1`
 
@@ -121,6 +121,7 @@ Base URL: `http://localhost:3000/api/v1`
 | 3 | GET | /users/me | Get the logged-in user's profile | Authenticated |
 | 4 | PATCH | /users/me | Update own profile / password | Authenticated |
 | 5 | GET | /users | List all users (paginated) | Admin |
+| 36 | POST | /users/staff | Create a staff account | Admin |
 
 ### Movies
 | # | Method | Endpoint | Description | Access |

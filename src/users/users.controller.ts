@@ -19,6 +19,13 @@ export class UsersController {
     return this.usersService.create(dto);
   }
 
+  @Roles(UserRole.ADMIN)
+  @Post('staff')
+  @HttpCode(HttpStatus.CREATED)
+  createStaff(@Body() dto: CreateUserDto) {
+    return this.usersService.createStaff(dto);
+  }
+
   @Get('me')
   me(@CurrentUser() user: AuthUser) {
     return this.usersService.findOne(user.userId);

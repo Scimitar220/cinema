@@ -21,6 +21,14 @@ export class UsersService {
   }
 
   async create(dto: CreateUserDto) {
+    return this.createWithRole(dto, UserRole.CUSTOMER);
+  }
+
+  async createStaff(dto: CreateUserDto) {
+    return this.createWithRole(dto, UserRole.STAFF);
+  }
+
+  private async createWithRole(dto: CreateUserDto, userRole: UserRole) {
     this.assertStrongPassword(dto.password);
     const exists = await this.users.exists({ where: { email: dto.email } });
     if (exists) {
@@ -31,7 +39,7 @@ export class UsersService {
       lastName: dto.lastName,
       email: dto.email,
       phoneNumber: dto.phoneNumber ?? null,
-      userRole: UserRole.CUSTOMER,
+      userRole,
       passwordHash: await bcrypt.hash(dto.password, 10),
     });
     const saved = await this.users.save(user);
