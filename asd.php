@@ -16,9 +16,3 @@
 
 $password = $_POST['password'];
 
-$hashpassword = password_hash($password, PASSWORD_DEFAULT);
-
-echo $hashpassword;
-
-
-?>
