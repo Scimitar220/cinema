@@ -105,7 +105,11 @@ Authorization: Bearer <accessToken from /auth/login>
 
 ---
 
+<<<<<<< HEAD
 ## API Endpoints (36 total)
+=======
+## API Endpoints (35 total)
+>>>>>>> 4f4ba4d (Minor Changes)
 
 Base URL: `http://localhost:3000/api/v1`
 
@@ -121,7 +125,10 @@ Base URL: `http://localhost:3000/api/v1`
 | 3 | GET | /users/me | Get the logged-in user's profile | Authenticated |
 | 4 | PATCH | /users/me | Update own profile / password | Authenticated |
 | 5 | GET | /users | List all users (paginated) | Admin |
+<<<<<<< HEAD
 | 36 | POST | /users/staff | Create a staff account | Admin |
+=======
+>>>>>>> 4f4ba4d (Minor Changes)
 
 ### Movies
 | # | Method | Endpoint | Description | Access |
@@ -253,7 +260,11 @@ git init
 git add .
 git commit -m "ITEC 116 Final Project - Cinema Reservation API"
 git branch -M main
+<<<<<<< HEAD
 git remote add origin https://github.com/<your-username>/cinema-reservation-api.git
+=======
+git remote add origin https://github.com/Scimitar220/cinema.git
+>>>>>>> 4f4ba4d (Minor Changes)
 git push -u origin main
 ```
 
